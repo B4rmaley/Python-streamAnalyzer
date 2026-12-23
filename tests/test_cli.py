@@ -12,6 +12,7 @@ def _run(*args):
         capture_output=True,
         text=True,
         env={"PYTHONPATH": SRC, "PATH": ""},
+        check=False,
     )
 
 
@@ -26,7 +27,6 @@ def test_cli_jsonl(tmp_path):
     assert r.returncode == 0, r.stderr
     data = json.loads(out.read_text(encoding="utf-8"))
     assert data["total_events"] == 1
-
 
 def test_cli_bad_exit_2(tmp_path):
     inp = tmp_path / "bad.jsonl"

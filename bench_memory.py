@@ -43,6 +43,7 @@ def main() -> int:
                 str(out),
             ],
             env={"PYTHONPATH": src, "PATH": ""},
+            check=False
         )
         return proc.returncode
 

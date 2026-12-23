@@ -1,7 +1,3 @@
-# lab_02/src/streamstats/errors.py
-"""Иерархия исключений пакета streamstats"""
-
-
 class StreamStatsError(Exception):
     """Базовое исключение пакета"""
 
@@ -14,7 +10,7 @@ class InvalidEventError(StreamStatsError):
     """Событие не прошло валидацию обязательных полей"""
 
 
-class InvalidTimestampError(StreamStatsError):
+class InvalidTimestampError(InvalidEventError):
     """Временная метка не является корректным ISO 8601"""
 
 

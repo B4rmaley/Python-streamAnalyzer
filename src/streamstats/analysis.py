@@ -1,10 +1,12 @@
+# lab_02/src/streamstats/analysis.py
 """Статистика по потоку событий"""
+
 from __future__ import annotations
 
 from collections import Counter
+from collections.abc import Iterable
 from dataclasses import dataclass, field
 from datetime import datetime
-from typing import Iterable
 
 from .models import Event
 
@@ -35,7 +37,7 @@ class Stats:
         if self.last_ts is None or ev.timestamp > self.last_ts:
             self.last_ts = ev.timestamp
 
-    def merge(self, other: "Stats") -> None:
+    def merge(self, other: Stats) -> None:
         """Слить статистику другого файла в текущую"""
         self.total += other.total
         self.by_level.update(other.by_level)
